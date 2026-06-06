@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gyan Educational Institution — Guwahati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #1a4a2e;
+  --green-mid: #2d6a45;
+  --green-light: #3d8a5e;
+  --green-pale: #e8f2ec;
+  --mango: #f5a623;
+  --mango-light: #ffefc8;
+  --mango-glow: rgba(245,166,35,0.15);
+  --white: #ffffff;
+  --off-white: #f9f8f5;
+  --cream: #fdf9f3;
+  --text-dark: #1a1f1c;
+  --text-mid: #3d4a42;
+  --text-soft: #6b7a72;
+  --glass-bg: rgba(255,255,255,0.65);
+  --glass-border: rgba(255,255,255,0.8);
+  --glass-shadow: 0 8px 40px rgba(26,74,46,0.12);
+  --glass-shadow-lg: 0 20px 60px rgba(26,74,46,0.18);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--off-white);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+  width: calc(100% - 40px); max-width: 1200px;
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 50px;
+  box-shadow: 0 4px 30px rgba(26,74,46,0.12), 0 1px 0 rgba(255,255,255,0.8) inset;
+  padding: 0 24px;
+  z-index: 1000;
+  display: flex; align-items: center; height: 62px;
+  transition: all 0.3s ease;
+}
+
+nav.scrolled {
+  background: rgba(255,255,255,0.88);
+  box-shadow: 0 8px 40px rgba(26,74,46,0.18);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+}
+
+.nav-monogram {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  color: white; font-size: 16px; font-weight: 700;
+  box-shadow: 0 2px 10px rgba(26,74,46,0.3);
+}
+
+.nav-brand {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  color: var(--green);
+  line-height: 1.2;
+}
+
+.nav-brand span { display: block; font-size: 10px; font-weight: 400; color: var(--text-soft); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 4px;
+  margin: 0 auto;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 13.5px; font-weight: 500;
+  color: var(--text-mid);
+  padding: 7px 14px;
+  border-radius: 30px;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  background: var(--green-pale);
+  color: var(--green);
+}
+
+.nav-cta {
+  background: var(--green) !important;
+  color: white !important;
+  padding: 9px 20px !important;
+  border-radius: 30px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  flex-shrink: 0;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 15px rgba(26,74,46,0.3);
+}
+
+.nav-cta:hover {
+  background: var(--green-mid) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(26,74,46,0.4) !important;
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(105deg, rgba(26,74,46,0.55) 0%, rgba(26,74,46,0.2) 50%, rgba(245,166,35,0.08) 100%),
+    /* Campus image simulation with a premium gradient */
+    linear-gradient(160deg, #2d6a45 0%, #1a4a2e 30%, #0d2e1a 60%, #1e3d2a 100%);
+  background-size: cover; background-position: center;
+}
+
+/* Decorative campus feel */
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(245,166,35,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 80% at 10% 100%, rgba(26,74,46,0.8) 0%, transparent 60%);
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(255,255,255,0.03) 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px, 80px 80px;
+}
+
+/* Animated light rays */
+.hero-rays {
+  position: absolute; inset: 0; overflow: hidden;
+}
+.hero-rays::before {
+  content: '';
+  position: absolute;
+  top: -20%; left: 30%;
+  width: 2px; height: 140%;
+  background: linear-gradient(180deg, transparent, rgba(245,166,35,0.06), transparent);
+  transform: rotate(-15deg);
+  animation: rayFloat 8s ease-in-out infinite alternate;
+}
+.hero-rays::after {
+  content: '';
+  position: absolute;
+  top: -20%; left: 55%;
+  width: 1px; height: 140%;
+  background: linear-gradient(180deg, transparent, rgba(255,255,255,0.04), transparent);
+  transform: rotate(-10deg);
+  animation: rayFloat 12s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes rayFloat {
+  from { opacity: 0.4; transform: rotate(-15deg) translateX(-10px); }
+  to   { opacity: 1;   transform: rotate(-15deg) translateX(10px); }
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 1200px;
+  margin: 0 auto; padding: 0 20px;
+  padding-top: 80px;
+  display: flex; align-items: center; gap: 32px;
+}
+
+.hero-card {
+  background: rgba(255,255,255,0.13);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 28px;
+  padding: 52px 52px;
+  max-width: 600px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+  animation: heroSlideIn 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+@keyframes heroSlideIn {
+  from { opacity: 0; transform: translateY(30px) translateX(-20px); }
+  to   { opacity: 1; transform: translateY(0) translateX(0); }
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.35);
+  color: var(--mango);
+  font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 30px;
+  margin-bottom: 22px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--mango);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.4; transform: scale(1.4); }
+}
+
+.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 700;
+  color: white;
+  line-height: 1.18;
+  margin-bottom: 20px;
+  letter-spacing: -0.01em;
+}
+
+.hero-h1 em {
+  font-style: italic;
+  color: var(--mango);
+}
+
+.hero-sub {
+  font-size: 15px; font-weight: 300;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.7; margin-bottom: 36px;
+}
+
+.hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+  border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 14px 28px; border-radius: 40px;
+  box-shadow: 0 6px 24px rgba(26,74,46,0.45);
+  transition: all 0.25s ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--green-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(26,74,46,0.55);
+}
+
+.btn-ghost {
+  background: rgba(255,255,255,0.12);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 500;
+  padding: 14px 28px; border-radius: 40px;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.22);
+  border-color: rgba(255,255,255,0.5);
+}
+
+.hero-stats {
+  display: flex; flex-direction: column; gap: 12px;
+  animation: heroSlideIn 0.9s 0.2s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.stat-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 18px;
+  padding: 18px 22px;
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  background: rgba(255,255,255,0.18);
+  transform: translateX(4px);
+}
+
+.stat-icon {
+  width: 40px; height: 40px;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+
+.stat-text { color: white; }
+.stat-text strong { display: block; font-size: 15px; font-weight: 600; }
+.stat-text span { font-size: 12px; color: rgba(255,255,255,0.65); font-weight: 300; }
+
+/* ─── SECTION COMMONS ─── */
+section { position: relative; }
+
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto; padding: 100px 20px;
+}
+
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 14px;
+}
+
+.section-label::before {
+  content: '';
+  width: 20px; height: 2px;
+  background: var(--mango);
+  border-radius: 1px;
+}
+
+.section-h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.section-h2 em { font-style: italic; color: var(--green-mid); }
+
+.section-sub {
+  font-size: 15.5px; font-weight: 300;
+  color: var(--text-soft);
+  line-height: 1.7; margin-top: 12px;
+}
+
+/* ─── ABOUT ─── */
+#about { background: white; }
+
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.about-left { position: relative; }
+
+.about-left::after {
+  content: '';
+  position: absolute; bottom: -20px; left: 0;
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--mango), transparent);
+  border-radius: 2px;
+}
+
+.about-right p {
+  font-size: 16px; font-weight: 300;
+  color: var(--text-mid);
+  line-height: 1.8; margin-bottom: 18px;
+}
+
+.link-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--green); font-size: 14px; font-weight: 600;
+  text-decoration: none; margin-top: 10px;
+  border-bottom: 1.5px solid var(--mango);
+  padding-bottom: 2px;
+  transition: all 0.2s ease;
+}
+
+.link-btn:hover { color: var(--green-mid); gap: 10px; }
+
+/* ─── VALUES ─── */
+#values { background: var(--cream); }
+
+.values-header { text-align: center; margin-bottom: 56px; }
+
+.values-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px;
+}
+
+@media (max-width: 900px) { .values-grid { grid-template-columns: repeat(2,1fr); } }
+
+.value-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  padding: 32px 24px;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+  cursor: default;
+  position: relative; overflow: hidden;
+}
+
+.value-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green), var(--green-light));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--glass-shadow-lg), 0 0 0 1px rgba(26,74,46,0.08);
+}
+
+.value-card:hover::before { opacity: 1; }
+
+.value-icon {
+  width: 52px; height: 52px;
+  background: linear-gradient(135deg, var(--green-pale), rgba(26,74,46,0.08));
+  border: 1px solid rgba(26,74,46,0.12);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin-bottom: 18px;
+}
+
+.value-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 600;
+  color: var(--green);
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.value-card p {
+  font-size: 13.5px; font-weight: 300;
+  color: var(--text-soft); line-height: 1.6;
+}
+
+/* mango hover on value cards */
+.value-card:hover .value-icon {
+  background: linear-gradient(135deg, var(--mango-light), rgba(245,166,35,0.15));
+  border-color: rgba(245,166,35,0.3);
+}
+
+/* ─── WHY CHOOSE ─── */
+#why { background: white; }
+
+.why-header { text-align: center; margin-bottom: 56px; }
+
+.why-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-bottom: 40px;
+}
+
+.why-card {
+  background: var(--cream);
+  border: 1px solid rgba(26,74,46,0.08);
+  border-radius: 20px;
+  padding: 32px 26px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.why-card:hover {
+  background: var(--green-pale);
+  border-color: rgba(26,74,46,0.15);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(26,74,46,0.1);
+}
+
+.why-icon {
+  width: 44px; height: 44px;
+  background: var(--green);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 16px;
+  box-shadow: 0 4px 16px rgba(26,74,46,0.3);
+}
+
+.why-card h3 {
+  font-size: 16px; font-weight: 600;
+  color: var(--text-dark); margin-bottom: 8px;
+}
+
+.why-card p { font-size: 13.5px; color: var(--text-soft); line-height: 1.6; font-weight: 300; }
+
+.why-strip {
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  border-radius: 20px;
+  padding: 28px 36px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 20px;
+}
+
+.why-strip p { color: rgba(255,255,255,0.9); font-size: 15px; font-weight: 300; line-height: 1.6; max-width: 600px; }
+
+/* ─── CAMPUS ─── */
+#campus { background: var(--cream); }
+
+.campus-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+
+.campus-img-wrap {
+  position: relative; border-radius: 28px; overflow: hidden;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #2d6a45, #1a4a2e, #0d2e1a);
+  box-shadow: var(--glass-shadow-lg);
+}
+
+.campus-img-wrap::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(245,166,35,0.12) 0%, transparent 60%),
+    linear-gradient(45deg, rgba(26,74,46,0.6), transparent);
+}
+
+.campus-img-placeholder {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 12px;
+  opacity: 0.4;
+}
+
+.campus-img-placeholder svg { width: 80px; height: 80px; color: rgba(255,255,255,0.6); }
+.campus-img-placeholder span { color: rgba(255,255,255,0.5); font-size: 13px; }
+
+.campus-float-card {
+  position: absolute; bottom: 24px; left: 24px; right: 24px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.campus-float-card p {
+  color: white; font-size: 13px; font-weight: 400;
+  display: flex; align-items: center; gap: 8px;
+}
+
+.campus-float-card p::before {
+  content: '📍';
+  font-size: 14px;
+}
+
+.campus-right { padding-left: 20px; }
+
+.campus-features { margin-top: 30px; display: flex; flex-direction: column; gap: 14px; }
+
+.campus-feature {
+  display: flex; align-items: flex-start; gap: 14px;
+}
+
+.feature-dot {
+  width: 8px; height: 8px; min-width: 8px;
+  background: var(--mango);
+  border-radius: 50%; margin-top: 7px;
+}
+
+.campus-feature h4 { font-size: 15px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+.campus-feature p { font-size: 13.5px; color: var(--text-soft); font-weight: 300; }
+
+/* ─── ACADEMICS ─── */
+#academics { background: white; }
+
+.academics-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.academics-panel {
+  background: linear-gradient(135deg, var(--green-pale), rgba(255,255,255,0.5));
+  border: 1px solid rgba(26,74,46,0.1);
+  border-radius: 28px;
+  padding: 44px;
+}
+
+.academics-panel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 600;
+  color: var(--green); margin-bottom: 28px;
+}
+
+.acad-feature {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(26,74,46,0.06);
+}
+
+.acad-feature:last-child { border-bottom: none; }
+
+.acad-check {
+  width: 30px; height: 30px; min-width: 30px;
+  background: var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 13px;
+}
+
+.acad-feature p { font-size: 14.5px; font-weight: 400; color: var(--text-mid); }
+
+/* ─── HOLISTIC ─── */
+#holistic { background: var(--cream); }
+
+.holistic-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.tags-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+
+.tag {
+  background: var(--green-pale);
+  border: 1px solid rgba(26,74,46,0.15);
+  color: var(--green);
+  font-size: 12.5px; font-weight: 600;
+  padding: 7px 16px; border-radius: 30px;
+  transition: all 0.2s ease;
+}
+
+.tag:hover {
+  background: var(--green);
+  color: white;
+}
+
+.holistic-visual {
+  background: linear-gradient(135deg, var(--green), var(--green-mid), #0d2e1a);
+  border-radius: 28px;
+  padding: 44px;
+  position: relative; overflow: hidden;
+  min-height: 400px;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.holistic-visual::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.1) 0%, transparent 70%);
+}
+
+.holistic-rings {
+  position: relative; z-index: 2;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+.ring-item {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 18px;
+  padding: 22px 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.ring-item:hover {
+  background: rgba(255,255,255,0.18);
+  transform: scale(1.04);
+}
+
+.ring-emoji { font-size: 28px; margin-bottom: 8px; display: block; }
+.ring-item h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.ring-item p { color: rgba(255,255,255,0.65); font-size: 12px; font-weight: 300; }
+
+/* ─── ACTIVITIES ─── */
+#activities { background: white; }
+
+.act-header { text-align: center; margin-bottom: 56px; }
+
+.act-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 22px;
+}
+
+.act-card {
+  border-radius: 22px; overflow: hidden;
+  position: relative; aspect-ratio: 3/4;
+  cursor: default; transition: all 0.35s ease;
+}
+
+.act-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+
+.act-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.act-card:nth-child(1) .act-bg { background: linear-gradient(135deg, #2d5a4a, #1a3d2e); }
+.act-card:nth-child(2) .act-bg { background: linear-gradient(135deg, #3d5a1a, #2a4010); }
+.act-card:nth-child(3) .act-bg { background: linear-gradient(135deg, #5a3d1a, #3d2910); }
+.act-card:nth-child(4) .act-bg { background: linear-gradient(135deg, #1a3d5a, #102940); }
+
+.act-big-emoji {
+  font-size: 56px; opacity: 0.3;
+}
+
+.act-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75) 100%);
+  padding: 24px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.act-overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600;
+  color: white; margin-bottom: 6px;
+}
+
+.act-overlay p { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 300; }
+
+.act-tag {
+  display: inline-block;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.3);
+  color: var(--mango);
+  font-size: 11px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+  margin-bottom: 10px; width: fit-content;
+}
+
+.act-bottom {
+  text-align: center; margin-top: 44px;
+  max-width: 580px; margin-left: auto; margin-right: auto;
+}
+
+.act-bottom p {
+  font-size: 15px; color: var(--text-soft);
+  font-weight: 300; line-height: 1.7;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+}
+
+/* ─── TIMELINE ─── */
+#timeline { background: var(--cream); }
+
+.timeline-header { text-align: center; margin-bottom: 64px; }
+
+.timeline-track {
+  position: relative;
+  display: flex; justify-content: space-between;
+  align-items: flex-start;
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute; top: 24px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green-pale), var(--green-mid), var(--mango), var(--green));
+  border-radius: 1px;
+}
+
+.tl-item {
+  flex: 1; padding: 0 16px;
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center;
+}
+
+.tl-dot {
+  width: 48px; height: 48px;
+  background: white;
+  border: 3px solid var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 4px 20px rgba(26,74,46,0.2);
+  position: relative; z-index: 2;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.tl-dot:hover {
+  background: var(--green);
+  transform: scale(1.15);
+  box-shadow: 0 8px 30px rgba(26,74,46,0.35);
+}
+
+.tl-item:nth-child(2) .tl-dot { border-color: var(--mango); }
+.tl-item:nth-child(2) .tl-dot:hover { background: var(--mango); }
+
+.tl-item h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700;
+  color: var(--green); margin-bottom: 6px;
+}
+
+.tl-item p { font-size: 13px; color: var(--text-soft); line-height: 1.5; font-weight: 300; }
+
+/* ─── TRUST STATEMENT ─── */
+#trust {
+  background: linear-gradient(135deg, var(--green), #0f2d1c);
+  position: relative; overflow: hidden;
+}
+
+#trust::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(245,166,35,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(255,255,255,0.03) 0%, transparent 60%);
+}
+
+.trust-grid {
+  display: grid; grid-template-columns: 1fr 400px; gap: 80px;
+  align-items: center; position: relative; z-index: 2;
+}
+
+.trust-left h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700; color: white;
+  line-height: 1.15; margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+
+.trust-left h2 em { font-style: italic; color: var(--mango); }
+
+.trust-left p {
+  font-size: 16px; font-weight: 300;
+  color: rgba(255,255,255,0.75); line-height: 1.8;
+}
+
+.trust-card {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+}
+
+.trust-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px; font-weight: 600;
+  color: var(--mango); margin-bottom: 24px;
+}
+
+.trust-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+
+.trust-list li {
+  display: flex; align-items: center; gap: 12px;
+  color: rgba(255,255,255,0.9); font-size: 14.5px; font-weight: 400;
+}
+
+.trust-list li::before {
+  content: '✓';
+  width: 24px; height: 24px; min-width: 24px;
+  background: rgba(245,166,35,0.2);
+  border: 1px solid rgba(245,166,35,0.35);
+  color: var(--mango);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+}
+
+/* ─── CHATBOT SECTION ─── */
+#chatbot-section { background: white; }
+
+.chatbot-section-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+
+.chatbot-mascot {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 20px;
+}
+
+.mascot-avatar {
+  width: 160px; height: 160px;
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 72px;
+  box-shadow: 0 20px 60px rgba(26,74,46,0.35), 0 0 0 8px var(--green-pale);
+  animation: mascotFloat 4s ease-in-out infinite;
+}
+
+@keyframes mascotFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.mascot-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--green); text-align: center;
+}
+
+.mascot-tagline { font-size: 13px; color: var(--text-soft); text-align: center; }
+
+.chatbot-preview {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--glass-shadow-lg);
+}
+
+.chat-header {
+  background: var(--green);
+  padding: 18px 22px;
+  display: flex; align-items: center; gap: 12px;
+}
+
+.chat-header-avatar {
+  width: 38px; height: 38px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+.chat-header-info strong { color: white; font-size: 15px; display: block; }
+.chat-header-info span { color: rgba(255,255,255,0.7); font-size: 11.5px; }
+
+.chat-dot {
+  width: 8px; height: 8px;
+  background: #4ade80; border-radius: 50%;
+  margin-left: auto;
+  animation: pulse 2s infinite;
+}
+
+.chat-body { padding: 24px; min-height: 280px; }
+
+.chat-msg {
+  display: flex; gap: 10px; margin-bottom: 16px;
+}
+
+.chat-msg-avatar {
+  width: 30px; height: 30px; min-width: 30px;
+  background: var(--green-pale);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+
+.chat-bubble {
+  background: var(--green-pale);
+  border: 1px solid rgba(26,74,46,0.1);
+  border-radius: 18px 18px 18px 4px;
+  padding: 12px 16px;
+  font-size: 13.5px; color: var(--text-mid); line-height: 1.6;
+  max-width: 85%;
+}
+
+.chat-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+}
+
+.chat-chip {
+  background: white;
+  border: 1.5px solid rgba(26,74,46,0.2);
+  color: var(--green);
+  font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 20px;
+  cursor: pointer; transition: all 0.2s ease;
+}
+
+.chat-chip:hover {
+  background: var(--green);
+  color: white; border-color: var(--green);
+}
+
+.chat-cta-row {
+  display: flex; gap: 10px; margin-top: 20px; padding: 0 24px 24px;
+}
+
+/* ─── CONTACT ─── */
+#contact { background: var(--cream); }
+
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700;
+  color: var(--green); margin-bottom: 28px;
+  line-height: 1.2;
+}
+
+.contact-detail {
+  display: flex; gap: 14px; align-items: flex-start;
+  margin-bottom: 22px;
+}
+
+.contact-icon {
+  width: 40px; height: 40px; min-width: 40px;
+  background: var(--green-pale);
+  border: 1px solid rgba(26,74,46,0.12);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+}
+
+.contact-detail h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-soft); font-weight: 600; margin-bottom: 4px; }
+.contact-detail p { font-size: 14.5px; color: var(--text-dark); font-weight: 400; line-height: 1.6; }
+
+.enquiry-card {
+  background: white;
+  border: 1px solid rgba(26,74,46,0.08);
+  border-radius: 28px;
+  padding: 44px;
+  box-shadow: var(--glass-shadow);
+}
+
+.enquiry-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px; font-weight: 700;
+  color: var(--text-dark); margin-bottom: 28px;
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block; font-size: 12px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--text-soft); margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid rgba(26,74,46,0.12);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; color: var(--text-dark);
+  background: var(--cream);
+  transition: all 0.2s ease;
+  outline: none;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--green);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(245,166,35,0.12);
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: white;
+  border-top: 1px solid rgba(26,74,46,0.08);
+  padding: 56px 20px 32px;
+}
+
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  margin-bottom: 48px;
+}
+
+.footer-brand-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+
+.footer-monogram {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--green), var(--green-mid));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  color: white; font-size: 17px; font-weight: 700;
+}
+
+.footer-brand-name {
+  font-size: 15px; font-weight: 700; color: var(--green);
+  line-height: 1.2;
+}
+
+.footer-brand-name span { display: block; font-size: 11px; font-weight: 400; color: var(--text-soft); }
+
+.footer-tagline {
+  font-size: 13.5px; color: var(--text-soft);
+  line-height: 1.7; font-weight: 300; max-width: 240px;
+}
+
+.footer-col h4 {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: var(--text-dark); margin-bottom: 18px;
+}
+
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+  text-decoration: none;
+  font-size: 14px; color: var(--text-soft); font-weight: 300;
+  transition: color 0.2s;
+}
+.footer-col ul li a:hover { color: var(--green); }
+
+.footer-bottom {
+  max-width: 1200px; margin: 0 auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(26,74,46,0.06);
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.footer-bottom p { font-size: 13px; color: var(--text-soft); font-weight: 300; }
+
+.footer-cbse {
+  background: var(--green-pale);
+  border: 1px solid rgba(26,74,46,0.15);
+  color: var(--green); font-size: 12px; font-weight: 600;
+  padding: 6px 14px; border-radius: 20px;
+}
+
+/* ─── FLOATING CHATBOT ─── */
+.chatbot-float {
+  position: fixed; bottom: 28px; right: 28px;
+  z-index: 999;
+}
+
+.chatbot-launcher {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--green);
+  color: white;
+  border: none; cursor: pointer;
+  padding: 14px 20px 14px 14px;
+  border-radius: 50px;
+  box-shadow: 0 8px 32px rgba(26,74,46,0.45), 0 2px 8px rgba(0,0,0,0.1);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+
+.chatbot-launcher:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 14px 44px rgba(26,74,46,0.5);
+}
+
+.chatbot-launcher-avatar {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+.notif-dot {
+  position: absolute; top: -3px; right: -3px;
+  width: 12px; height: 12px;
+  background: var(--mango);
+  border: 2px solid white;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.chat-window {
+  position: absolute; bottom: 70px; right: 0;
+  width: 360px;
+  background: white;
+  border: 1px solid rgba(26,74,46,0.12);
+  border-radius: 24px;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+  overflow: hidden;
+  display: none;
+  animation: chatSlideUp 0.35s cubic-bezier(0.16,1,0.3,1);
+}
+
+.chat-window.open { display: block; }
+
+@keyframes chatSlideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.chat-win-header {
+  background: var(--green);
+  padding: 16px 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+
+.chat-win-avatar {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+
+.chat-win-info strong { color: white; font-size: 14.5px; display: block; }
+.chat-win-info span { color: rgba(255,255,255,0.7); font-size: 11px; }
+
+.chat-close {
+  margin-left: auto;
+  background: none; border: none; cursor: pointer;
+  color: rgba(255,255,255,0.7);
+  font-size: 20px; line-height: 1;
+  transition: color 0.2s;
+}
+.chat-close:hover { color: white; }
+
+.chat-messages {
+  padding: 20px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex; flex-direction: column; gap: 12px;
+}
+
+.chat-msg-win {
+  display: flex; gap: 8px; align-items: flex-end;
+}
+
+.chat-msg-win.user { flex-direction: row-reverse; }
+
+.msg-av {
+  width: 28px; height: 28px; min-width: 28px;
+  background: var(--green-pale);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+}
+
+.chat-msg-win.user .msg-av { background: var(--mango-light); }
+
+.msg-bub {
+  background: var(--green-pale);
+  border-radius: 16px 16px 16px 4px;
+  padding: 10px 14px;
+  font-size: 13px; color: var(--text-mid); line-height: 1.5;
+  max-width: 230px;
+}
+
+.chat-msg-win.user .msg-bub {
+  background: var(--green);
+  color: white;
+  border-radius: 16px 16px 4px 16px;
+}
+
+.typing-dots {
+  display: flex; gap: 4px; padding: 8px 12px;
+}
+
+.typing-dots span {
+  width: 6px; height: 6px;
+  background: var(--text-soft); border-radius: 50%;
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+  0%,60%,100% { transform: translateY(0); }
+  30%          { transform: translateY(-6px); }
+}
+
+.win-chips {
+  padding: 0 20px 14px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+
+.win-chip {
+  background: var(--cream);
+  border: 1.5px solid rgba(26,74,46,0.15);
+  color: var(--green);
+  font-size: 11.5px; font-weight: 600;
+  padding: 5px 12px; border-radius: 16px;
+  cursor: pointer; transition: all 0.2s;
+}
+
+.win-chip:hover { background: var(--green); color: white; border-color: var(--green); }
+
+.chat-input-row {
+  display: flex; gap: 8px; align-items: center;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(26,74,46,0.08);
+  background: var(--cream);
+}
+
+.chat-input-row input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1.5px solid rgba(26,74,46,0.1);
+  border-radius: 24px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; outline: none;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.chat-input-row input:focus { border-color: var(--green); }
+
+.chat-send {
+  width: 36px; height: 36px;
+  background: var(--green);
+  border: none; border-radius: 50%; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 15px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.chat-send:hover { background: var(--green-mid); transform: scale(1.08); }
+
+/* ─── SCROLL ANIMATION ─── */
+.fade-up {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+.fade-up-delay-4 { transition-delay: 0.4s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .about-grid, .campus-grid, .academics-grid, .holistic-grid,
+  .trust-grid, .chatbot-section-grid, .contact-grid, .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .values-grid { grid-template-columns: repeat(3,1fr); }
+  .why-grid { grid-template-columns: repeat(2,1fr); }
+  .act-grid { grid-template-columns: repeat(2,1fr); }
+  .nav-links { display: none; }
+  .timeline-track { flex-direction: column; gap: 32px; }
+  .timeline-track::before { width: 2px; height: 100%; top: 0; left: 24px; right: auto; }
+}
+
+@media (max-width: 600px) {
+  .section-inner { padding: 72px 16px; }
+  .hero-content { flex-direction: column; padding-top: 100px; }
+  .hero-card { padding: 32px 24px; }
+  .hero-stats { flex-direction: row; flex-wrap: wrap; }
+  .stat-card { flex: 1; min-width: 140px; }
+  .values-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .act-grid { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .trust-grid { gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .chat-window { width: 320px; right: -8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════
+     NAV
+════════════════════════════════════ -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="nav-monogram">G</div>
+    <div class="nav-brand">
+      Gyan Educational Institution
+      <span>CBSE Affiliated · Guwahati</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#academics">Academics</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#contact">Admissions</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" style="text-decoration:none; display:inline-block;">Admission Enquiry</a>
+</nav>
+
+
+<!-- ════════════════════════════════════
+     HERO
+════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-content">
+    <div class="hero-card">
+      <div class="hero-eyebrow">CBSE Affiliated Higher Secondary School, Guwahati</div>
+      <h1 class="hero-h1">Nurturing <em>Knowledge,</em> Values & Holistic Growth</h1>
+      <p class="hero-sub">
+        Established in 2002, Gyan Educational Institution is committed to quality education
+        that supports the mental, physical, scientific, spiritual, and moral development
+        of every child.
+      </p>
+      <div class="hero-btns">
+        <a href="#campus" class="btn-primary">Explore Our Campus</a>
+        <a href="#contact" class="btn-ghost">Admission Enquiry</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-icon">🏛️</div>
+        <div class="stat-text">
+          <strong>Est. 2002</strong>
+          <span>Two decades of excellence</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📋</div>
+        <div class="stat-text">
+          <strong>CBSE Affiliated</strong>
+          <span>Nationally recognised standard</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📍</div>
+        <div class="stat-text">
+          <strong>Guwahati, Assam</strong>
+          <span>Rooted in community</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     ABOUT
+════════════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-left fade-up">
+        <div class="section-label">About Us</div>
+        <h2 class="section-h2">A School Built for <em>All-Round Development</em></h2>
+      </div>
+      <div class="about-right fade-up fade-up-delay-1">
+        <p>
+          Gyan Educational Institution was established in 2002 with a vision to deliver technically sound education
+          that encourages the mental, physical, scientific, spiritual, and moral growth of children.
+        </p>
+        <p>
+          The institution believes in quality education with proper weightage to all developmental criteria —
+          helping students grow into capable, responsible, and value-driven individuals prepared for the world.
+        </p>
+        <a href="#values" class="link-btn">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     VALUES
+════════════════════════════════════ -->
+<section id="values">
+  <div class="section-inner">
+    <div class="values-header fade-up">
+      <div class="section-label">Our Purpose</div>
+      <h2 class="section-h2">Education Rooted in <em>Purpose</em></h2>
+      <p class="section-sub" style="max-width:560px;margin-left:auto;margin-right:auto;">
+        Our approach goes beyond academics to shape responsible, balanced, and capable individuals.
+      </p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-up fade-up-delay-1">
+        <div class="value-icon">🇮🇳</div>
+        <h3>Patriotism</h3>
+        <p>Education that encourages patriotism, civic responsibility, and good citizenship in every student.</p>
+      </div>
+      <div class="value-card fade-up fade-up-delay-2">
+        <div class="value-icon">🌿</div>
+        <h3>Moral & Spiritual Values</h3>
+        <p>Learning that builds character, ethical awareness, and spiritual grounding for lifelong integrity.</p>
+      </div>
+      <div class="value-card fade-up fade-up-delay-3">
+        <div class="value-icon">💼</div>
+        <h3>Vocational Needs</h3>
+        <p>Education that prepares students for the needs of both the individual and the broader society.</p>
+      </div>
+      <div class="value-card fade-up fade-up-delay-4">
+        <div class="value-icon">🎵</div>
+        <h3>Leisure & Creativity</h3>
+        <p>Encouraging music, dancing, gardening, reading, and meaningful hobbies as part of a whole education.</p>
+      </div>
+      <div class="value-card fade-up fade-up-delay-4">
+        <div class="value-icon">🌱</div>
+        <h3>Health & Wellbeing</h3>
+        <p>Awareness and practices that support both physical fitness and positive mental wellbeing in students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     WHY CHOOSE
+════════════════════════════════════ -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-header fade-up">
+      <div class="section-label">Why Gyan</div>
+      <h2 class="section-h2">Why Parents Choose <em>Gyan</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up fade-up-delay-1">
+        <div class="why-icon">🏛️</div>
+        <h3>Established in 2002</h3>
+        <p>Over two decades of building a trusted reputation in education and community development in Guwahati.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-2">
+        <div class="why-icon">📋</div>
+        <h3>CBSE Affiliated</h3>
+        <p>Nationally recognised curriculum offering academic structure, credibility, and a strong foundation.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-3">
+        <div class="why-icon">🌟</div>
+        <h3>Holistic Development</h3>
+        <p>A balanced emphasis on academic, moral, physical, and emotional growth to develop the whole child.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-1">
+        <div class="why-icon">💎</div>
+        <h3>Value-Based Learning</h3>
+        <p>Strong institutional values of discipline, responsibility, and character woven through every aspect of school life.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-2">
+        <div class="why-icon">📍</div>
+        <h3>Located in Guwahati</h3>
+        <p>Rooted in the heart of Assam's capital — accessible, community-connected, and locally respected.</p>
+      </div>
+      <div class="why-card fade-up fade-up-delay-3">
+        <div class="why-icon">🤝</div>
+        <h3>Institutional Vision</h3>
+        <p>Guided by Gyan Educational Society's long-standing commitment to responsible, quality education.</p>
+      </div>
+    </div>
+    <div class="why-strip fade-up" style="margin-top:28px;">
+      <p>A learning environment where academic quality meets discipline, values, and all-round growth — for every child, at every stage of their journey.</p>
+      <a href="#contact" class="btn-primary" style="white-space:nowrap;">Enquire Today</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     CAMPUS
+════════════════════════════════════ -->
+<section id="campus">
+  <div class="section-inner">
+    <div class="campus-grid">
+      <div class="campus-img-wrap fade-up">
+        <div class="campus-img-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 22V12h6v10"/>
+          </svg>
+          <span>Campus Photo</span>
+        </div>
+        <div class="campus-float-card">
+          <p>Jyotikuchi, Lokhra Road, Near Lal Ganesh, Guwahati - 781034</p>
+        </div>
+      </div>
+      <div class="campus-right fade-up fade-up-delay-1">
+        <div class="section-label">Campus Environment</div>
+        <h2 class="section-h2">A Space That Supports <em>Learning</em> with Discipline and Care</h2>
+        <p class="section-sub">
+          Located in Guwahati, Gyan Educational Institution offers a structured and supportive environment
+          designed to encourage learning, character development, and student wellbeing.
+        </p>
+        <div class="campus-features">
+          <div class="campus-feature">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Peaceful Academic Atmosphere</h4>
+              <p>An environment built for focus, reflection, and quality learning.</p>
+            </div>
+          </div>
+          <div class="campus-feature">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Focus on Discipline and Development</h4>
+              <p>Structured school life that builds responsibility and self-confidence.</p>
+            </div>
+          </div>
+          <div class="campus-feature">
+            <div class="feature-dot"></div>
+            <div>
+              <h4>Value-Oriented School Culture</h4>
+              <p>A community rooted in mutual respect, integrity, and shared purpose.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     ACADEMICS
+════════════════════════════════════ -->
+<section id="academics">
+  <div class="section-inner">
+    <div class="academics-grid">
+      <div class="fade-up">
+        <div class="section-label">Academics</div>
+        <h2 class="section-h2">Meaningful Education for <em>Lifelong Growth</em></h2>
+        <p class="section-sub">
+          Our academic approach is built to strengthen understanding, discipline, curiosity, and confidence.
+          We aim to provide students with a strong educational foundation while encouraging balanced
+          intellectual and personal development.
+        </p>
+        <a href="#contact" class="btn-primary" style="margin-top:28px;display:inline-block;">Learn About Admissions</a>
+      </div>
+      <div class="academics-panel fade-up fade-up-delay-2">
+        <h3>Our Academic Pillars</h3>
+        <div class="acad-feature">
+          <div class="acad-check">✓</div>
+          <p>Quality learning environment with structured CBSE curriculum</p>
+        </div>
+        <div class="acad-feature">
+          <div class="acad-check">✓</div>
+          <p>Technically sound education from experienced educators</p>
+        </div>
+        <div class="acad-feature">
+          <div class="acad-check">✓</div>
+          <p>Growth-focused academic structure encouraging curiosity</p>
+        </div>
+        <div class="acad-feature">
+          <div class="acad-check">✓</div>
+          <p>Balanced approach to intellectual and personal development</p>
+        </div>
+        <div class="acad-feature">
+          <div class="acad-check">✓</div>
+          <p>Progressive learning that builds confidence and capability</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     HOLISTIC
+════════════════════════════════════ -->
+<section id="holistic">
+  <div class="section-inner">
+    <div class="holistic-grid">
+      <div class="holistic-visual fade-up">
+        <div class="holistic-rings">
+          <div class="ring-item">
+            <span class="ring-emoji">🧠</span>
+            <h4>Mental Growth</h4>
+            <p>Critical thinking & curiosity</p>
+          </div>
+          <div class="ring-item">
+            <span class="ring-emoji">💪</span>
+            <h4>Physical Health</h4>
+            <p>Fitness & body awareness</p>
+          </div>
+          <div class="ring-item">
+            <span class="ring-emoji">🕊️</span>
+            <h4>Spiritual Values</h4>
+            <p>Inner character & ethics</p>
+          </div>
+          <div class="ring-item">
+            <span class="ring-emoji">🤲</span>
+            <h4>Social Responsibility</h4>
+            <p>Empathy & citizenship</p>
+          </div>
+        </div>
+      </div>
+      <div class="fade-up fade-up-delay-1">
+        <div class="section-label">Holistic Development</div>
+        <h2 class="section-h2">Beyond the Classroom, <em>Beyond the Curriculum</em></h2>
+        <p class="section-sub">
+          At Gyan Educational Institution, education includes moral values, discipline, responsibility,
+          emotional growth, and personal confidence. We believe in nurturing students as thoughtful
+          individuals, not just learners.
+        </p>
+        <div class="tags-row">
+          <span class="tag">Values</span>
+          <span class="tag">Discipline</span>
+          <span class="tag">Responsibility</span>
+          <span class="tag">Confidence</span>
+          <span class="tag">Character</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     ACTIVITIES
+════════════════════════════════════ -->
+<section id="activities">
+  <div class="section-inner">
+    <div class="act-header fade-up">
+      <div class="section-label">Student Life</div>
+      <h2 class="section-h2">Student Life That Encourages <em>Creativity and Balance</em></h2>
+      <p class="section-sub" style="max-width:520px;margin:12px auto 0;">
+        We support leisure time activities that make learning more joyful, expressive, and enriching.
+      </p>
+    </div>
+    <div class="act-grid">
+      <div class="act-card fade-up fade-up-delay-1">
+        <div class="act-bg"><span class="act-big-emoji">🎵</span></div>
+        <div class="act-overlay">
+          <span class="act-tag">Arts</span>
+          <h3>Music & Dance</h3>
+          <p>Expressing rhythm, melody, and movement as a language of the soul.</p>
+        </div>
+      </div>
+      <div class="act-card fade-up fade-up-delay-2">
+        <div class="act-bg"><span class="act-big-emoji">🌱</span></div>
+        <div class="act-overlay">
+          <span class="act-tag">Nature</span>
+          <h3>Gardening</h3>
+          <p>Connecting students with patience, growth, and the natural world.</p>
+        </div>
+      </div>
+      <div class="act-card fade-up fade-up-delay-3">
+        <div class="act-bg"><span class="act-big-emoji">📚</span></div>
+        <div class="act-overlay">
+          <span class="act-tag">Enrichment</span>
+          <h3>Reading & Hobbies</h3>
+          <p>Cultivating curiosity, imagination, and a love for lifelong learning.</p>
+        </div>
+      </div>
+      <div class="act-card fade-up fade-up-delay-4">
+        <div class="act-bg"><span class="act-big-emoji">🤸</span></div>
+        <div class="act-overlay">
+          <span class="act-tag">Wellbeing</span>
+          <h3>Physical & Mental Wellbeing</h3>
+          <p>Building healthy habits that support both body and mind every day.</p>
+        </div>
+      </div>
+    </div>
+    <div class="act-bottom fade-up">
+      <p>"By giving space to expression, movement, and curiosity, we encourage students to grow in a more complete and balanced way."</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     TIMELINE
+════════════════════════════════════ -->
+<section id="timeline">
+  <div class="section-inner">
+    <div class="timeline-header fade-up">
+      <div class="section-label">Our Journey</div>
+      <h2 class="section-h2">A Journey of <em>Purpose</em> Since 2002</h2>
+    </div>
+    <div class="timeline-track">
+      <div class="tl-item fade-up fade-up-delay-1">
+        <div class="tl-dot">🏛️</div>
+        <h3>17 April 2002</h3>
+        <p>Institution established with a vision of purposeful, quality education for every child.</p>
+      </div>
+      <div class="tl-item fade-up fade-up-delay-2">
+        <div class="tl-dot">📋</div>
+        <h3>CBSE Affiliated</h3>
+        <p>Recognised educational standard — nationally credible and academically structured.</p>
+      </div>
+      <div class="tl-item fade-up fade-up-delay-3">
+        <div class="tl-dot">📍</div>
+        <h3>Guwahati, Assam</h3>
+        <p>Rooted in the community, serving families across the region with consistent quality.</p>
+      </div>
+      <div class="tl-item fade-up fade-up-delay-4">
+        <div class="tl-dot">🤝</div>
+        <h3>Gyan Educational Society</h3>
+        <p>Guided by institutional vision and a long-term commitment to purposeful learning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     TRUST STATEMENT
+════════════════════════════════════ -->
+<section id="trust">
+  <div class="section-inner">
+    <div class="trust-grid">
+      <div class="trust-left fade-up">
+        <h2>Education with <em>Values.</em><br>Growth with Purpose.</h2>
+        <p>
+          We believe quality education should prepare children not only for academics, but also for life —
+          with proper attention to intellectual, moral, physical, and social development. Every child
+          who walks through our doors deserves to grow into a capable, confident, and compassionate individual.
+        </p>
+      </div>
+      <div class="trust-card fade-up fade-up-delay-2">
+        <h3>What We Stand For</h3>
+        <ul class="trust-list">
+          <li>Quality education above all else</li>
+          <li>Strong moral and spiritual values</li>
+          <li>Holistic growth for every student</li>
+          <li>Responsible citizenship development</li>
+          <li>Discipline with care and compassion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     CHATBOT SECTION
+════════════════════════════════════ -->
+<section id="chatbot-section">
+  <div class="section-inner">
+    <div class="chatbot-section-grid">
+      <div class="chatbot-mascot fade-up">
+        <div class="mascot-avatar">🦁</div>
+        <div class="mascot-name">Gyan Singh</div>
+        <div class="mascot-tagline">Your Smart School Guide</div>
+      </div>
+      <div class="fade-up fade-up-delay-1">
+        <div class="section-label">Smart Parent Assistance</div>
+        <h2 class="section-h2">Meet <em>Gyan Singh</em> — Your Smart School Guide</h2>
+        <p class="section-sub">
+          Have a question about admissions, academics, facilities, or school details?
+          Gyan Singh is here to help parents with quick and simple answers — anytime.
+        </p>
+        <div class="chatbot-preview" style="margin-top:28px;">
+          <div class="chat-header">
+            <div class="chat-header-avatar">🦁</div>
+            <div class="chat-header-info">
+              <strong>Gyan Singh</strong>
+              <span>Parent Help Assistant</span>
+            </div>
+            <div class="chat-dot"></div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-msg">
+              <div class="chat-msg-avatar">🦁</div>
+              <div class="chat-bubble">
+                Namaste! I'm Gyan Singh. I'm here to help you with school-related queries. How may I assist you today?
+              </div>
+            </div>
+            <div class="chat-chips">
+              <span class="chat-chip" onclick="openChat('Admission Process')">Admission Process</span>
+              <span class="chat-chip" onclick="openChat('Contact Details')">Contact Details</span>
+              <span class="chat-chip" onclick="openChat('School Address')">School Address</span>
+              <span class="chat-chip" onclick="openChat('Activities')">Activities</span>
+              <span class="chat-chip" onclick="openChat('Academics')">Academics</span>
+            </div>
+          </div>
+          <div class="chat-cta-row">
+            <a href="#" class="btn-primary" onclick="toggleChat(); return false;">Ask Gyan Singh</a>
+            <a href="#contact" class="btn-ghost" style="border:1.5px solid rgba(26,74,46,0.2);color:var(--green);">Contact School</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     CONTACT
+════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="fade-up">
+        <div class="section-label">Contact Us</div>
+        <h3 class="contact-info" style="font-family:'Playfair Display',serif;font-size:clamp(24px,3vw,36px);font-weight:700;color:var(--green);margin-bottom:32px;line-height:1.2;">
+          Connect with Gyan Educational Institution
+        </h3>
+        <div class="contact-detail">
+          <div class="contact-icon">🏫</div>
+          <div>
+            <h4>Address</h4>
+            <p>GYAN EDUCATIONAL INSTITUTIONS<br>Jyotikuchi, Lokhra Road, Near Lal Ganesh<br>Guwahati - 781034, Assam</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 3613571395</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📱</div>
+          <div>
+            <h4>Cell</h4>
+            <p>+91 8822659829</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>gyaneducation@gmail.com</p>
+          </div>
+        </div>
+      </div>
+      <div class="enquiry-card fade-up fade-up-delay-2">
+        <h3>Admission Enquiry</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Parent Name</label>
+            <input type="text" placeholder="Your full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91 XXXXX XXXXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Student's Class</label>
+          <select>
+            <option value="">Select class / grade</option>
+            <option>Class I</option>
+            <option>Class II</option>
+            <option>Class III</option>
+            <option>Class IV</option>
+            <option>Class V</option>
+            <option>Class VI</option>
+            <option>Class VII</option>
+            <option>Class VIII</option>
+            <option>Class IX</option>
+            <option>Class X</option>
+            <option>Class XI</option>
+            <option>Class XII</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="4" placeholder="Any specific questions or information you'd like to know…"></textarea>
+        </div>
+        <button class="btn-primary" style="width:100%;padding:16px;font-size:15px;border-radius:14px;" onclick="this.textContent='Enquiry Sent ✓';this.style.background='#2d6a45'">
+          Send Enquiry
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════
+     FOOTER
+════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand-logo">
+        <div class="footer-monogram">G</div>
+        <div class="footer-brand-name">
+          Gyan Educational Institution
+          <span>CBSE Affiliated Higher Secondary School, Guwahati</span>
+        </div>
+      </div>
+      <p class="footer-tagline">
+        Nurturing knowledge, values, and holistic growth since 2002. 
+        Rooted in community. Guided by purpose.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#contact">Admissions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+913613571395">+91 3613571395</a></li>
+        <li><a href="tel:+918822659829">+91 8822659829</a></li>
+        <li><a href="mailto:gyaneducation@gmail.com">gyaneducation@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Location</h4>
+      <ul>
+        <li><a href="#">Jyotikuchi, Lokhra Road</a></li>
+        <li><a href="#">Near Lal Ganesh</a></li>
+        <li><a href="#">Guwahati - 781034</a></li>
+        <li><a href="#">Assam, India</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© Gyan Educational Institution. All rights reserved.</p>
+    <span class="footer-cbse">CBSE Affiliated</span>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════
+     FLOATING CHATBOT
+════════════════════════════════════ -->
+<div class="chatbot-float">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-win-header">
+      <div class="chat-win-avatar">🦁</div>
+      <div class="chat-win-info">
+        <strong>Gyan Singh</strong>
+        <span>Parent Help Assistant · Online</span>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">×</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="chat-msg-win">
+        <div class="msg-av">🦁</div>
+        <div class="msg-bub">Namaste! 🙏 I'm Gyan Singh. I can help you with admissions, contact details, academics, activities, and more. How may I assist you?</div>
+      </div>
+    </div>
+    <div class="win-chips" id="winChips">
+      <span class="win-chip" onclick="askChip('Admission Process')">Admission Process</span>
+      <span class="win-chip" onclick="askChip('Contact Details')">Contact Details</span>
+      <span class="win-chip" onclick="askChip('School Timings')">School Timings</span>
+      <span class="win-chip" onclick="askChip('Activities')">Activities</span>
+      <span class="win-chip" onclick="askChip('Address')">Address</span>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Type your question…" onkeydown="if(event.key==='Enter')sendMsg()">
+      <button class="chat-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+  <button class="chatbot-launcher" onclick="toggleChat()">
+    <div class="chatbot-launcher-avatar">🦁</div>
+    <span>Ask Gyan Singh</span>
+    <div class="notif-dot" id="notifDot"></div>
+  </button>
+</div>
+
+
+<script>
+// ─── NAV scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ─── Intersection Observer for fade-up
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ─── Chat
+let chatOpen = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+  document.getElementById('notifDot').style.display = chatOpen ? 'none' : 'block';
+}
+
+function openChat(topic) {
+  chatOpen = true;
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('notifDot').style.display = 'none';
+  setTimeout(() => askChip(topic), 300);
+}
+
+const responses = {
+  'Admission Process': 'To enquire about admissions at Gyan Educational Institution, you can fill out the enquiry form on this page or call us directly at +91 8822659829. Our admissions team will guide you through the process. 📋',
+  'Contact Details': 'You can reach us at:\n📞 Phone: +91 3613571395\n📱 Cell: +91 8822659829\n✉️ Email: gyaneducation@gmail.com',
+  'School Timings': 'For exact school timings, please contact us directly at +91 8822659829 or email gyaneducation@gmail.com. Our staff will provide the current schedule. 🕐',
+  'Activities': 'At Gyan, we encourage activities like Music & Dance, Gardening, Reading, and Physical Education. We believe in nurturing the whole child — not just academics! 🎵🌱',
+  'Address': 'We are located at:\n📍 Jyotikuchi, Lokhra Road\nNear Lal Ganesh\nGuwahati - 781034, Assam',
+  'Academics': 'Gyan Educational Institution is a CBSE Affiliated Higher Secondary School offering a structured, quality curriculum from primary to Class XII. Established in 2002. 📚',
+};
+
+function askChip(topic) {
+  const msgs = document.getElementById('chatMessages');
+  const chips = document.getElementById('winChips');
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg-win user';
+  userMsg.innerHTML = `<div class="msg-av">👤</div><div class="msg-bub">${topic}</div>`;
+  msgs.appendChild(userMsg);
+
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg-win';
+  typing.innerHTML = `<div class="msg-av">🦁</div><div class="msg-bub"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+  chips.style.display = 'none';
+
+  setTimeout(() => {
+    typing.remove();
+    const reply = document.createElement('div');
+    reply.className = 'chat-msg-win';
+    const text = responses[topic] || "Thank you for your question! Please contact us at +91 8822659829 or gyaneducation@gmail.com for more details.";
+    reply.innerHTML = `<div class="msg-av">🦁</div><div class="msg-bub">${text.replace(/\n/g,'<br>')}</div>`;
+    msgs.appendChild(reply);
+    msgs.scrollTop = msgs.scrollHeight;
+    chips.style.display = 'flex';
+  }, 1200);
+}
+
+function sendMsg() {
+  const input = document.getElementById('chatInput');
+  const q = input.value.trim();
+  if (!q) return;
+
+  const msgs = document.getElementById('chatMessages');
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg-win user';
+  userMsg.innerHTML = `<div class="msg-av">👤</div><div class="msg-bub">${q}</div>`;
+  msgs.appendChild(userMsg);
+  input.value = '';
+
+  const typing = document.createElement('div');
+  typing.className = 'chat-msg-win';
+  typing.innerHTML = `<div class="msg-av">🦁</div><div class="msg-bub"><div class="typing-dots"><span></span><span></span><span></span></div></div>`;
+  msgs.appendChild(typing);
+  msgs.scrollTop = msgs.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    const reply = document.createElement('div');
+    reply.className = 'chat-msg-win';
+    reply.innerHTML = `<div class="msg-av">🦁</div><div class="msg-bub">Thank you for reaching out! 🙏 For detailed information, please contact us at <strong>+91 8822659829</strong> or email <strong>gyaneducation@gmail.com</strong>. We'd love to hear from you.</div>`;
+    msgs.appendChild(reply);
+    msgs.scrollTop = msgs.scrollHeight;
+  }, 1200);
+}
+</script>
+</body>
+</html>
